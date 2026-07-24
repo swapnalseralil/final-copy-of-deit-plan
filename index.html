@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WISE BITE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a 0%, #1e3a8a 35%, #3b82f6 100%);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.container{
+width:100%;
+max-width:1100px;
+background:rgba(255,255,255,0.16);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+border:1px solid rgba(255,255,255,0.25);
+border-radius:28px;
+padding:38px;
+box-shadow:0 20px 45px rgba(15, 23, 42, 0.25);
+}
+
+h1{
+text-align:center;
+color:#ffffff;
+margin-bottom:10px;
+font-size:40px;
+font-weight:700;
+letter-spacing:0.5px;
+}
+
+.subtitle{
+text-align:center;
+color:rgba(255,255,255,0.95);
+margin-bottom:36px;
+font-size:17px;
+}
+
+form{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:18px;
+}
+
+.input-box{
+display:flex;
+flex-direction:column;
+background:rgba(255,255,255,0.12);
+padding:14px;
+border-radius:16px;
+backdrop-filter:blur(10px);
+box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+label{
+color:#f8fafc;
+margin-bottom:8px;
+font-weight:600;
+font-size:14px;
+}
+
+input,
+select{
+padding:13px 14px;
+border:1px solid rgba(255,255,255,0.2);
+border-radius:12px;
+font-size:15px;
+outline:none;
+background:rgba(255,255,255,0.92);
+color:#0f172a;
+transition:all 0.2s ease;
+}
+
+input::placeholder{
+color:#64748b;
+}
+
+input:focus,
+select:focus{
+border-color:#38bdf8;
+box-shadow:0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.generate{
+
+grid-column:1/-1;
+display:flex;
+justify-content:center;
+margin-top:20px;
+
+}
+
+button{
+padding:16px 50px;
+font-size:18px;
+border:none;
+border-radius:999px;
+cursor:pointer;
+background:linear-gradient(135deg,#ffffff 0%, #dbeafe 100%);
+color:#2563eb;
+font-weight:700;
+transition:all 0.3s ease;
+box-shadow:0 10px 20px rgba(255,255,255,0.18);
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 14px 24px rgba(0,0,0,0.2);
+}
+
+.footer{
+margin-top:25px;
+text-align:center;
+color:rgba(255,255,255,0.9);
+font-size:14px;
+}
+
+.wellness-card{
+  margin-bottom:22px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 12px 24px rgba(15, 23, 42, 0.16);
+}
+
+@media(max-width:700px){
+.container{
+padding:24px;
+}
+h1{font-size:30px;}
+form{grid-template-columns:1fr;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🥗 WISE BITE</h1>
+
+<p class="subtitle">
+Generate your Personalized Diet & Workout Plan
+</p>
+
+<div class="wellness-card" style="margin-bottom:22px; padding:16px 18px; border-radius:18px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.2);">
+  <h3 style="margin-bottom:8px; color:#fff;">👟 Total Steps</h3>
+  <p id="wellness-summary" style="color:rgba(255,255,255,0.95);">Loading total steps…</p>
+</div>
+
+<form action="#" method="POST">
+
+<div class="input-box">
+<label>Full Name</label>
+<input type="text" name="name" placeholder="Enter your name">
+</div>
+
+<div class="input-box">
+<label>Age</label>
+<input type="number" name="age">
+</div>
+
+<div class="input-box">
+<label>Gender</label>
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Height (cm)</label>
+<input type="number" name="height">
+</div>
+
+<div class="input-box">
+<label>Weight (kg)</label>
+<input type="number" name="weight">
+</div>
+
+<div class="input-box">
+<label>Goal</label>
+<select id="goal" name="goal">
+<option>Weight Loss</option>
+<option>Weight Gain</option>
+<option>Maintain Weight</option>
+<option>Muscle Gain</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Activity Level</label>
+<select id="activity" name="activity">
+<option>Sedentary (Little Exercise)</option>
+<option>Lightly Active</option>
+<option>Moderately Active</option>
+<option>Very Active</option>
+<option>Athlete</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Workout Days per Week</label>
+<input id="workoutDays" name="workoutDays" type="number" min="0" max="7">
+</div>
+
+<div class="input-box">
+<label>Preferred Diet</label>
+<select id="dietType" name="dietType">
+<option>Vegetarian</option>
+<option>Non-Vegetarian</option>
+<option>Vegan</option>
+<option>Eggetarian</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Food Budget (₹/day)</label>
+<input id="foodBudget" name="foodBudget" type="number" min="0" step="50" placeholder="Example: 800">
+</div>
+
+<div class="input-box">
+<label>Food Allergy</label>
+<input type="text" placeholder="Milk, Peanut, etc">
+</div>
+
+<div class="input-box">
+<label>Medical Condition</label>
+<input type="text" placeholder="Diabetes, Thyroid, etc">
+</div>
+
+<div class="input-box">
+<label>Daily Water Intake (Litres)</label>
+<input type="number" step="0.1">
+</div>
+
+<div class="input-box">
+<label>Sleep Hours</label>
+<input id="sleepHours" name="sleepHours" type="number" step="0.5">
+</div>
+
+<div class="input-box">
+<label>Meals Per Day</label>
+<select>
+<option>3 Meals</option>
+<option>4 Meals</option>
+<option>5 Meals</option>
+<option>6 Meals</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Target Weight (kg)</label>
+<input type="number">
+</div>
+
+<div class="input-box">
+<label>Country</label>
+<input type="text" placeholder="India">
+</div>
+
+<div class="input-box">
+<label>State</label>
+<input type="text">
+</div>
+
+<div class="input-box">
+<label>City</label>
+<input type="text">
+</div>
+
+<div class="generate">
+
+<button type="submit">
+Generate My Plan 🚀
+</button>
+
+</div>
+
+</form>
+
+<div class="footer">
+
+Healthy Eating • Personalized Nutrition • Daily Workout Planner
+
+</div>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>

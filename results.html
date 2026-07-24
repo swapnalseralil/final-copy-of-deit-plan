@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriPlanner Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f172a 0%, #1e3a8a 35%, #3b82f6 100%);
+  padding:30px;
+  color:#f8fafc;
+}
+.container{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  background:rgba(255,255,255,0.16);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:28px;
+  padding:34px;
+  box-shadow:0 20px 45px rgba(15,23,42,0.25);
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.topbar h1{font-size:32px;font-weight:700;}
+.back-btn{
+  text-decoration:none;
+  background:linear-gradient(135deg,#ffffff 0%, #dbeafe 100%);
+  color:#2563eb;
+  padding:12px 18px;
+  border-radius:999px;
+  font-weight:700;
+  box-shadow:0 10px 20px rgba(255,255,255,0.16);
+}
+.subtitle{color:rgba(255,255,255,0.9);margin-bottom:18px;font-size:15px;}
+#results-root{margin-top:10px;}
+@media(max-width:700px){
+  body{padding:16px;}
+  .container{padding:20px;}
+  .topbar{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1>🥗 Your Personalized Plan</h1>
+        <p class="subtitle">A modern, full-page summary of your diet, workout, and wellness plan.</p>
+      </div>
+      <a class="back-btn" href="index.html">← Back to Planner</a>
+    </div>
+        <div class="wellness-card" id="wellness-card" style="margin-bottom:20px; padding:16px 18px; border-radius:18px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.2);">
+      <h3 style="margin-bottom:8px;">📱 Wellness Sync</h3>
+      <p id="wellness-summary" style="color:rgba(255,255,255,0.95);">Loading your latest steps and heart rate…</p>
+    </div>
+    <div id="results-root"></div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
